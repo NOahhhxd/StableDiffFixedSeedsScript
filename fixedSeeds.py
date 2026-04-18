@@ -11,7 +11,7 @@ from modules.processing import Processed
 
 random.seed(42)
 fixed_seeds = [random.randint(0,100) for i in range(10)]
-
+embeddings = []
 
 class Script(scripts.Script):
     def title(self):
@@ -26,9 +26,14 @@ class Script(scripts.Script):
         for seed in fixed_seeds:
             pc = copy(p)
             pc.seed = seed
-            pc.outpath_samples += f"_{seed}"
-            processed = processing.process_images(pc)
-            res.append(processed.images[0])
+            # prompt anpassen
+            for embedding in embeddings:
+                pc.hr_prompt = embedding
+
+                # namen anpassen
+                pc.outpath_samples += f"_{seed}"
+                processed = processing.process_images(pc)
+                res.append(processed.images[0])
 
         processed = Processed(p, res, seed=fixed_seeds[0], all_seeds=fixed_seeds)
 
